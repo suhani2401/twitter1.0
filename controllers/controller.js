@@ -148,7 +148,9 @@ module.exports.display_get = async (req, res) => {
         await new Promise((resolve, reject) => {
             jwt.verify(token, process.env.JWT_SECRET_KEY, (err, decoded) => {
                 if(err){
+                    console.log(err.message);
                     console.log('Token is Invalid');
+                    res.json({expire: err.message});
                 }else{
                     // console.log('Decoded Token: ',decoded);
                     const sql = `SELECT * FROM twits WHERE user_id = ${decoded.r_no} OR user_id IN (SELECT following_id FROM follow WHERE user_email = '${decoded.email}') ORDER BY created_at DESC`;
@@ -160,7 +162,7 @@ module.exports.display_get = async (req, res) => {
             });
         });
     } catch (error) {
-        console.log(error);
+        console.log('err',error.message);
     }
 }
 
@@ -171,7 +173,8 @@ module.exports.list_get = async (req, res) => {
 
             jwt.verify(req.headers.auth, process.env.JWT_SECRET_KEY, async (err, decoded) => {
                 if(err){
-                    console.log('Token is Invalid');
+                    console.log('Token is Invalid from list_get');
+
                 }else{
                     // console.log('Decoded Token: ',decoded);
                     const sql = `SELECT r_no, username, profile FROM register WHERE NOT email = '${decoded.email}' AND r_no NOT IN (SELECT following_id FROM follow WHERE user_email = '${decoded.email}')`;
@@ -215,7 +218,7 @@ module.exports.profileDetail_get = async (req, res) => {
         const profile =  await new Promise((resolve, reject) => {
             jwt.verify(token, process.env.JWT_SECRET_KEY, async (err, decoded) => {
                 if(err){
-                    console.log('Token is Invalid');
+                    console.log('Token is Invalid from profile');
                 }else{
                     // console.log('Decoded Token: ',decoded);
                     const sql = `SELECT * FROM register WHERE email = '${decoded.email}'`;

@@ -1,75 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login</title>
-    <link rel="website icon" type="jpg" href="/image/logo.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/style.css">   
-</head>
-<body id="login_page">
-    <form method="post" id="login">
-        <img src="/image/logo.png" alt="logo" width="100px" height="100px">
+    <link rel="website icon" type="jpg" href="/image/logo.jpg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body id="login_page">
+    <div class="main-container">
+      <form method="post" id="login">
+        <img src="/image/logo.png" alt="logo" width="100px" height="100px" />
         <h1>Login</h1>
-        <input type="text" name="email" id="email" placeholder="Enter Your Email..."><i class="fa-solid fa-user"></i><br><br>
-        <input type="password" name="password" id="password" placeholder="Enter Your Password..."><i class="fa-solid fa-lock"></i><br><br>
+        <input
+          type="text"
+          name="email"
+          id="email"
+          placeholder="Enter Your Email..."
+        /><i class="fa-solid fa-user"></i><br /><br />
+        <input
+          type="password"
+          name="password"
+          id="password"
+          placeholder="Enter Your Password..."
+        /><i class="fa-solid fa-lock"></i><br /><br />
         <a href="/password" class="forgot">Forgot Password?</a>
-        <input type="submit" value="Login" id="submit" onclick="login(event)"><br><br>
-        <p>Don't have an account? <a href="/">Signup</a></p><br><br>
+        <input
+          type="submit"
+          value="Login"
+          id="submit"
+          onclick="login(event)"
+        /><br /><br />
+        <p>Don't have an account? <a href="/">Signup</a></p>
+        <br /><br />
 
         <span><%= message %></span>
         <span id="emailError"></span>
         <span id="passwordError"></span>
-    </form>
+      </form>
+    </div>
 
     <script>
-        async function login(e){
-            e.preventDefault();     
-            try {
-                const form = document.getElementById('login');
-                const formdata = new FormData(form);
+      async function login(e) {
+        e.preventDefault();
+        try {
+          const form = document.getElementById("login");
+          const formdata = new FormData(form);
 
-                const response = await fetch('/login', {
-                    method: 'POST',
-                    body: formdata
-                });
-                if (!response.ok) {
-                    const result = await response.json();
-                    
-                    const emailError = document.getElementById('emailError');
-                    const passwordError = document.getElementById('passwordError');
-                    if (response.status == 401) {
-                        result.details.forEach(err => {
-                            console.log(result.details);
-                            if (err.includes('Email')) {
-                                emailError.innerText = err;
-                            } else if (err.includes('Password')) {
-                                emailError.innerText = ''
-                                passwordError.innerText = err;
-                            }
-                        });
-                    }
+          const response = await fetch("/login", {
+            method: "POST",
+            body: formdata,
+          });
+          if (!response.ok) {
+            const result = await response.json();
+
+            const emailError = document.getElementById("emailError");
+            const passwordError = document.getElementById("passwordError");
+            if (response.status == 401) {
+              result.details.forEach((err) => {
+                console.log(result.details);
+                if (err.includes("Email")) {
+                  emailError.innerText = err;
+                } else if (err.includes("Password")) {
+                  emailError.innerText = "";
+                  passwordError.innerText = err;
                 }
-                else{
-                    const json = await response.json();
-                    console.log(json);
-
-                    const token = json.token;   
-                    localStorage.setItem('login-token', token);
-
-                    window.location.href = '/feed';
-                }
-            } catch (error) {
-                console.log(error);
+              });
             }
-        }
+          } else {
+            const json = await response.json();
+            console.log(json);
 
-        // after token generated can't redirect to login
-        const token = localStorage.getItem('login-token');
-        if(token){
+            const token = json.token;
+            localStorage.setItem("login-token", token);
+
             window.location.href = "/feed";
+          }
+        } catch (error) {
+          console.log(error);
         }
+      }
+
+      // after token generated can't redirect to login
+      const token = localStorage.getItem("login-token");
+      if (token) {
+        window.location.href = "/feed";
+      }
     </script>
-</body>
+  </body>
 </html>

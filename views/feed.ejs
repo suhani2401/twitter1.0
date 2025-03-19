@@ -112,146 +112,153 @@
                         auth: token
                     }
                 });
+                
                 if(!response.ok){
                     throw new Error(`Response Status: ${response.status}`);
                 }
                 else{
                     const data = await response.json();
-                    // console.log(data);  
+                    console.log(data);  
 
-                    const twit = document.getElementById('twits');
-
-                    const likedTwits = await getlikedtwits();
-                    if(data.twits.length == 0){
-                        const div = `<h3 style='color: #c7c7c7b9; letter-spacing: 2px; text-align:center;'>No Twits Yet</h3>`;
-                        twit.innerHTML = div;
+                    if(data.expire){
+                        localStorage.removeItem('login-token');
+                        window.location.href = '/login';
                     }
-
-                    data.twits.forEach(async (ele) => {   
-                        const likecount = await like_count(ele.twit_id);
-                        // console.log('count', likecount);
-
-                        function twitTime(time) {
-                            const current_time = new Date();
-                            const created_at = new Date(time);
-                            let diff = (created_at.getTime() -  current_time.getTime());
-
-                            let seconds = Math.abs(Math.floor(diff / 1000));
-
-                            let twit_time;
-                            if (seconds >= 60) {
-                                const minutes = Math.round(seconds / 60);
-                                if (minutes >= 60) {
-                                    const hours = Math.floor(minutes / 60);
-                                    if (hours >= 24) {
-                                        const days = Math.floor(hours / 24);
-                                        if (days >= 365) {
-                                            const years = Math.floor(days / 365);
-                                            twit_time = years + 'y';
-                                        } else if (days >= 30) {
-                                            const months = Math.floor(days / 30);
-                                            twit_time = months + 'mo';
+                    else{
+                        const twit = document.getElementById('twits');
+    
+                        const likedTwits = await getlikedtwits();
+                        if(data.twits.length == 0){
+                            const div = `<h3 style='color: #c7c7c7b9; letter-spacing: 2px; text-align:center;'>No Twits Yet</h3>`;
+                            twit.innerHTML = div;
+                        }
+    
+                        data.twits.forEach(async (ele) => {   
+                            const likecount = await like_count(ele.twit_id);
+                            // console.log('count', likecount);
+    
+                            function twitTime(time) {
+                                const current_time = new Date();
+                                const created_at = new Date(time);
+                                let diff = (created_at.getTime() -  current_time.getTime());
+    
+                                let seconds = Math.abs(Math.floor(diff / 1000));
+    
+                                let twit_time;
+                                if (seconds >= 60) {
+                                    const minutes = Math.round(seconds / 60);
+                                    if (minutes >= 60) {
+                                        const hours = Math.floor(minutes / 60);
+                                        if (hours >= 24) {
+                                            const days = Math.floor(hours / 24);
+                                            if (days >= 365) {
+                                                const years = Math.floor(days / 365);
+                                                twit_time = years + 'y';
+                                            } else if (days >= 30) {
+                                                const months = Math.floor(days / 30);
+                                                twit_time = months + 'mo';
+                                            } else {
+                                                twit_time = days + 'd';
+                                            }
                                         } else {
-                                            twit_time = days + 'd';
+                                            twit_time = hours + 'hr';
                                         }
                                     } else {
-                                        twit_time = hours + 'hr';
+                                        twit_time = minutes + 'm';
                                     }
                                 } else {
-                                    twit_time = minutes + 'm';
-                                }
-                            } else {
-                                twit_time = seconds + 's';
-                            }   
-                            return twit_time; 
-                        }
-                        
-                        
-                        let flag = 0;
-                        likedTwits.forEach(item => {
-                            if(item.twit_id == ele.twit_id) flag = 1;
-                        });
-
-                        const twit_time = twitTime(ele.created_at);
-
-                        const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
-
-                        if(ele.retwit_id == 0){
-                            const div = `<div class='main-div'>
-                                        <div class='user'>  
-                                            <img src="${twit_user}" width="35px" height="35px">
-                                            <p>${ele.user_email}</p>
-                                        </div>
-                                        <hr>
-                                        <div class="text">${ele.content}</div>
-                                        <div class='bottom'>
-                                            <div class='bottom-left'>
-                                                <div class="like">    
-                                                    <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
-                                                    <p id="like-count${ele.twit_id}">${likecount}</p>
-                                                </div>
-                                                <button id='${ele.twit_id}' onclick='retwit(this.id)'><i class="fa-solid fa-repeat" style="color: #ffffff;"></i></button>
-                                            </div>
-                                            <p>${twit_time} ago</p>
-                                        </div>
-                                    </div>`;
-                            twit.innerHTML += div;
-                            if(flag == 0){
-                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `like(${ele.twit_id}, ${likecount})`);
-                                document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-regular fa-heart" style="color: #ffffff;"></i>';
-                            }else{
-                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `unlike(${ele.twit_id}, ${likecount})`);
-                                document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-solid fa-heart" style="color: #ff0000;"></i>';
+                                    twit_time = seconds + 's';
+                                }   
+                                return twit_time; 
                             }
-                        }else{
-                            const retwit = data.twits.filter((twit)=> {
-                                return twit.twit_id == ele.retwit_id;
+                            
+                            
+                            let flag = 0;
+                            likedTwits.forEach(item => {
+                                if(item.twit_id == ele.twit_id) flag = 1;
                             });
-                            const twiter = retwit[0];
-                            console.log('twits',twiter);
-
-                            const retwit_time = twitTime(twiter.created_at);
-
+    
+                            const twit_time = twitTime(ele.created_at);
+    
                             const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
-                            const retwit_user = twiter.user_profile.substring(twiter.user_profile.indexOf('/'));
-
-                            const div = `<div class='main-div'>
-                                        <div class='user'>
-                                            <img src="${twit_user}" width="35px" height="35px">
-                                            <p>${ele.user_email}</p>
-                                        </div>
-                                        <hr>
-                                        <div class="retwit">
-                                                <div class='user'>
-                                                    <img src="${retwit_user}" width="35px" height="35px">
-                                                    ${twiter.user_email}
-                                                </div>
-                                                <hr>
-                                                <div class="text">${twiter.content}</div>
-                                                <div class='bottom'>
-                                                    <p>${retwit_time} ago</p>
-                                                </div>
-                                        </div>
-                                        <div class='bottom'>
-                                            <div class='bottom-left'>
-                                                <div class="like">    
-                                                    <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
-                                                    <p id="like-count${ele.twit_id}">${likecount}</p>
-                                                </div>
+    
+                            if(ele.retwit_id == 0){
+                                const div = `<div class='main-div'>
+                                            <div class='user'>  
+                                                <img src="${twit_user}" width="35px" height="35px">
+                                                <p>${ele.user_email}</p>
                                             </div>
-                                            <p>${twit_time} ago</p>
-                                        </div>
-                                    </div>`;
-                            twit.innerHTML += div;
-                            if(flag == 0){
-                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `like(${ele.twit_id}, ${likecount})`);
-                                document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-regular fa-heart" style="color: #ffffff;"></i>';
+                                            <hr>
+                                            <div class="text">${ele.content}</div>
+                                            <div class='bottom'>
+                                                <div class='bottom-left'>
+                                                    <div class="like">    
+                                                        <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
+                                                        <p id="like-count${ele.twit_id}">${likecount}</p>
+                                                    </div>
+                                                    <button id='${ele.twit_id}' onclick='retwit(this.id)'><i class="fa-solid fa-repeat" style="color: #ffffff;"></i></button>
+                                                </div>
+                                                <p>${twit_time} ago</p>
+                                            </div>
+                                        </div>`;
+                                twit.innerHTML += div;
+                                if(flag == 0){
+                                    document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `like(${ele.twit_id}, ${likecount})`);
+                                    document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-regular fa-heart" style="color: #ffffff;"></i>';
+                                }else{
+                                    document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `unlike(${ele.twit_id}, ${likecount})`);
+                                    document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-solid fa-heart" style="color: #ff0000;"></i>';
+                                }
                             }else{
-                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `unlike(${ele.twit_id}, ${likecount})`);
-                                document.getElementById(`like${ele.twit_id}`).innerHTML = `<i class="fa-solid fa-heart" style="color: #ff0000;"></i>`;
+                                const retwit = data.twits.filter((twit)=> {
+                                    return twit.twit_id == ele.retwit_id;
+                                });
+                                const twiter = retwit[0];
+                                console.log('twits',twiter);
+    
+                                const retwit_time = twitTime(twiter.created_at);
+    
+                                const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
+                                const retwit_user = twiter.user_profile.substring(twiter.user_profile.indexOf('/'));
+    
+                                const div = `<div class='main-div'>
+                                            <div class='user'>
+                                                <img src="${twit_user}" width="35px" height="35px">
+                                                <p>${ele.user_email}</p>
+                                            </div>
+                                            <hr>
+                                            <div class="retwit">
+                                                    <div class='user'>
+                                                        <img src="${retwit_user}" width="35px" height="35px">
+                                                        ${twiter.user_email}
+                                                    </div>
+                                                    <hr>
+                                                    <div class="text">${twiter.content}</div>
+                                                    <div class='bottom'>
+                                                        <p>${retwit_time} ago</p>
+                                                    </div>
+                                            </div>
+                                            <div class='bottom'>
+                                                <div class='bottom-left'>
+                                                    <div class="like">    
+                                                        <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
+                                                        <p id="like-count${ele.twit_id}">${likecount}</p>
+                                                    </div>
+                                                </div>
+                                                <p>${twit_time} ago</p>
+                                            </div>
+                                        </div>`;
+                                twit.innerHTML += div;
+                                if(flag == 0){
+                                    document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `like(${ele.twit_id}, ${likecount})`);
+                                    document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-regular fa-heart" style="color: #ffffff;"></i>';
+                                }else{
+                                    document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `unlike(${ele.twit_id}, ${likecount})`);
+                                    document.getElementById(`like${ele.twit_id}`).innerHTML = `<i class="fa-solid fa-heart" style="color: #ff0000;"></i>`;
+                                }
                             }
-                        }
-                    });
+                        });
+                    }
                 }
             } catch (error) {
                 console.log(error);
