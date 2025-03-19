@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email</title>
+    <link rel="website icon" type="jpg" href="/image/logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body id="email_page">
+    <div class="container">
+        <h1>Thanks for Registration</h1>
+        <h3>click on the following link to reset your password</h3>
+        <i class="fa-solid fa-hand-point-right" style="color: #ffffff;"></i>&emsp;<a href="/password">Reset Your Password</a>
+    </div>
+    
+    <script>
+        //protect route
+        const signup_token = localStorage.getItem('signup-token');
+        if(!signup_token){
+            console.log('Please Register First!');
+            window.location.href = "/";
+        }
+    </script>
+</body>
+</html>

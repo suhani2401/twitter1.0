@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed</title>
+    <link rel="website icon" type="jpg" href="/image/logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/style.css">   
+</head> 
+<body class="twitter">
+    <div class="main-wrappr">
+        <div class="left">
+            <div class="logo">
+                <img src="/image/logo.png" alt="logo" width="80px" height="80px">
+            </div>
+            <ul>
+                <li id="homelink"><i class="fa-solid fa-house" style="color: #ffffff;"></i> Home</li>
+                <li><i class="fa-solid fa-magnifying-glass" style="color: #ffffff;"></i>Explore</li>
+                <li><i class="fa-regular fa-bell" style="color: #ffffff;"></i>Notifications</li>
+                <li><i class="fa-regular fa-envelope" style="color: #ffffff;"></i>Messages</li>
+                <li><i class="fa-regular fa-bookmark" style="color: #ffffff;"></i>Bookmarks</li>
+                <li><i class="fa-solid fa-list" style="color: #ffffff;"></i>Lists</li>
+                <li id="profilelink"><i class="fa-regular fa-user" style="color: #ffffff;"></i>Profile</li>
+            </ul>
+            <div id="user-data"></div>
+            <button id="logout">Logout</button>
+        </div>
+        <div class="all-data">
+            <header>
+                <nav class="navigation">
+                    <h2 id="navigation">Home</h2>
+                </nav>
+            </header>
+            <div class="feed">
+                <div class="add-twit">
+                    <form method="post" id="twit">
+                        <div class="user-img" id="user-feed">   
+                            <!-- <input type="file" name="twit-img" id="twit-img"><br><br> -->
+                        </div>
+                        <div class="btn"><input type="submit" name="submit" id="submit" value="Twit"></div>
+                    </form>
+                </div>
+                <div class="twits" id="twits"></div>
+            </div>
+            <div class="profile">
+                <table id="detail"></table>
+            </div>
+        </div>
+        <div class="right">
+            <div id="list">
+                <h2>Suggestions</h2>
+                <div class="suggestion">
+                    <table id="suggestion"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        //protect route
+        const token = localStorage.getItem("login-token");
+        if(!token){
+            window.location.href = "/login";
+        }
+
+        //logout
+        const logout = document.getElementById('logout');
+        logout.addEventListener("click", () => {
+            const ans = confirm("Are you want to Logout?");  
+            if(ans){
+                localStorage.removeItem('login-token');
+                window.location.href = '/login';
+            }
+        });
+
+        document.getElementById('submit').addEventListener("click" , async(event) =>{
+            event.preventDefault();
+            try {
+                const form = document.getElementById('twit');
+                const formData = new FormData(form);
+                console.log(formData);
+                
+                const response = await fetch('/feed', {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        auth: token
+                    }
+                });
+                if (!response.ok) {
+                    const result = await response.json();
+                    
+                    if (response.status == 401) {
+                        console.log(result.details);
+                        alert("You cant post empty tweet.");   
+                    }
+                }
+                else{
+                    window.location.href = '/feed';
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        })
+
+
+        async function displayfeed() {
+            try {
+                const response = await fetch('/feed-display', {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                else{
+                    const data = await response.json();
+                    // console.log(data);  
+
+                    const twit = document.getElementById('twits');
+
+                    const likedTwits = await getlikedtwits();
+                    if(data.twits.length == 0){
+                        const div = `<h3 style='color: #c7c7c7b9; letter-spacing: 2px; text-align:center;'>No Twits Yet</h3>`;
+                        twit.innerHTML = div;
+                    }
+
+                    data.twits.forEach(async (ele) => {   
+                        const likecount = await like_count(ele.twit_id);
+                        // console.log('count', likecount);
+
+                        function twitTime(time) {
+                            const current_time = new Date();
+                            const created_at = new Date(time);
+                            let diff = (created_at.getTime() -  current_time.getTime());
+
+                            let seconds = Math.abs(Math.floor(diff / 1000));
+
+                            let twit_time;
+                            if (seconds >= 60) {
+                                const minutes = Math.round(seconds / 60);
+                                if (minutes >= 60) {
+                                    const hours = Math.floor(minutes / 60);
+                                    if (hours >= 24) {
+                                        const days = Math.floor(hours / 24);
+                                        if (days >= 365) {
+                                            const years = Math.floor(days / 365);
+                                            twit_time = years + 'y';
+                                        } else if (days >= 30) {
+                                            const months = Math.floor(days / 30);
+                                            twit_time = months + 'mo';
+                                        } else {
+                                            twit_time = days + 'd';
+                                        }
+                                    } else {
+                                        twit_time = hours + 'hr';
+                                    }
+                                } else {
+                                    twit_time = minutes + 'm';
+                                }
+                            } else {
+                                twit_time = seconds + 's';
+                            }   
+                            return twit_time; 
+                        }
+                        
+                        
+                        let flag = 0;
+                        likedTwits.forEach(item => {
+                            if(item.twit_id == ele.twit_id) flag = 1;
+                        });
+
+                        const twit_time = twitTime(ele.created_at);
+
+                        const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
+
+                        if(ele.retwit_id == 0){
+                            const div = `<div class='main-div'>
+                                        <div class='user'>  
+                                            <img src="${twit_user}" width="35px" height="35px">
+                                            <p>${ele.user_email}</p>
+                                        </div>
+                                        <hr>
+                                        <div class="text">${ele.content}</div>
+                                        <div class='bottom'>
+                                            <div class='bottom-left'>
+                                                <div class="like">    
+                                                    <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
+                                                    <p id="like-count${ele.twit_id}">${likecount}</p>
+                                                </div>
+                                                <button id='${ele.twit_id}' onclick='retwit(this.id)'><i class="fa-solid fa-repeat" style="color: #ffffff;"></i></button>
+                                            </div>
+                                            <p>${twit_time} ago</p>
+                                        </div>
+                                    </div>`;
+                            twit.innerHTML += div;
+                            if(flag == 0){
+                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `like(${ele.twit_id}, ${likecount})`);
+                                document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-regular fa-heart" style="color: #ffffff;"></i>';
+                            }else{
+                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `unlike(${ele.twit_id}, ${likecount})`);
+                                document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-solid fa-heart" style="color: #ff0000;"></i>';
+                            }
+                        }else{
+                            const retwit = data.twits.filter((twit)=> {
+                                return twit.twit_id == ele.retwit_id;
+                            });
+                            const twiter = retwit[0];
+                            console.log('twits',twiter);
+
+                            const retwit_time = twitTime(twiter.created_at);
+
+                            const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
+                            const retwit_user = twiter.user_profile.substring(twiter.user_profile.indexOf('/'));
+
+                            const div = `<div class='main-div'>
+                                        <div class='user'>
+                                            <img src="${twit_user}" width="35px" height="35px">
+                                            <p>${ele.user_email}</p>
+                                        </div>
+                                        <hr>
+                                        <div class="retwit">
+                                                <div class='user'>
+                                                    <img src="${retwit_user}" width="35px" height="35px">
+                                                    ${twiter.user_email}
+                                                </div>
+                                                <hr>
+                                                <div class="text">${twiter.content}</div>
+                                                <div class='bottom'>
+                                                    <p>${retwit_time} ago</p>
+                                                </div>
+                                        </div>
+                                        <div class='bottom'>
+                                            <div class='bottom-left'>
+                                                <div class="like">    
+                                                    <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
+                                                    <p id="like-count${ele.twit_id}">${likecount}</p>
+                                                </div>
+                                            </div>
+                                            <p>${twit_time} ago</p>
+                                        </div>
+                                    </div>`;
+                            twit.innerHTML += div;
+                            if(flag == 0){
+                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `like(${ele.twit_id}, ${likecount})`);
+                                document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-regular fa-heart" style="color: #ffffff;"></i>';
+                            }else{
+                                document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `unlike(${ele.twit_id}, ${likecount})`);
+                                document.getElementById(`like${ele.twit_id}`).innerHTML = `<i class="fa-solid fa-heart" style="color: #ff0000;"></i>`;
+                            }
+                        }
+                    });
+                }
+            } catch (error) {
+                console.log(error);
+            }
+            
+        }
+        displayfeed();
+
+        //like
+        async function like(id, likecount) {
+            try {
+                // console.log(id);
+                const response = await fetch(`/likes/${id}`, {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                    
+                }
+                document.getElementById(`like-count${id}`).innerHTML = likecount+1;
+                document.getElementById(`like${id}`).setAttribute('onclick', `unlike(${id}, ${likecount+1})`);
+                document.getElementById(`like${id}`).innerHTML = '<i class="fa-solid fa-heart" style="color: #ff0000;"></i>';
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        async function like_count(id) {
+            try {
+                // console.log(id);
+                const response = await fetch(`/likes-count/${id}`);
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                else{
+                    const data = await response.json();
+                    return data[0].likes;
+                }   
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        //unlike
+        async function unlike(id, likecount) {
+            try {
+                const response = await fetch(`/unlike/${id}`, {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                else{
+                    const data = await response.json();
+
+                    document.getElementById(`like-count${id}`).innerHTML = likecount-1;
+                    document.getElementById(`like${id}`).setAttribute('onclick', `like(${id}, ${likecount-1})`);
+                    document.getElementById(`like${id}`).innerHTML = '<i class="fa-regular fa-heart" style="color: #ffffff;"></i>';
+                }   
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        async function getlikedtwits() {
+            try {
+                const response = await fetch(`/liked-twits`, {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                const data = await response.json();
+                // console.log('liked', data);
+                return data;   
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        //retwit
+        async function retwit(id) {
+            try {
+                const response = await fetch(`/retwit/${id}`,{
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                else{
+                    const json = response.json();
+                    window.location.href = '/feed';
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        //fetch api for suggestion list
+        async function suggestion_list() {
+            try {
+                const response = await fetch('/suggestion', {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error (`Response Status: ${response.status}`);
+                }
+                const data = await response.json();
+                console.log(data);
+
+                const user_data = document.getElementById('user-data');
+                const img = data.user[0].profile.substring(data.user[0].profile.indexOf('/'));
+                const user = `<img src="${img}" alt="" width="50px" height="50px">
+                            <div>
+                                <p class='username'>${data.user[0].username}</p>
+                                <p class='email'>${data.user[0].email}</p>
+                            </div>`;
+                user_data.innerHTML += user;
+
+                const user_feed = document.getElementById('user-feed');
+                const feed_user = `<img src="${img}" alt="user" width="50px" height="50px">
+                                    <textarea name="content" id="content" name="content" placeholder="What's Happenning?" cols="100"></textarea><br><br>`;
+                user_feed.innerHTML += feed_user; 
+
+                const suggestion = document.getElementById('suggestion');
+                data.suggestion.forEach(ele => {
+                    // console.log(ele.r_no);
+                    const user_img = ele.profile.substring(ele.profile.indexOf('/'));
+                    const tr = `<tr>
+                        <td><img src="${user_img}" alt="user" width="30px" height="30px"></td>
+                        <td class='name'>${ele.username}</td>
+                        <td><button id='${ele.r_no}' onclick="follow(this.id)">Follow</button></td>
+                        </tr>`;
+                    suggestion.innerHTML += tr;
+                    // console.log(tr);
+                });
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        suggestion_list();
+
+        //fetch api for following list
+        let count = 0;
+        async function follwing_list() {
+            try {
+                count++;
+                const response = await fetch('/suggestion', {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error (`Response Status: ${response.status}`);
+                }
+                const json = await response.json();
+                // console.log(json);
+
+                const following = document.getElementById('following');
+                json.following.forEach(ele => {
+                    // console.log(ele.r_no);
+                    const tr = `<div class='td'><p>${ele.username}<p><button id='${ele.r_no}' onclick="unfollow(this.id)">Unfollow</button></div>`; 
+                    if(count%2 !== 0) following.innerHTML += tr;
+                    else following.innerHTML = '';
+                });
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        //fetch api for followers list  
+        let ctn = 0;
+        async function followers_list() {
+            ctn++;
+            try {
+                count++;
+                const response = await fetch('/suggestion', {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error (`Response Status: ${response.status}`);
+                }
+                const json = await response.json();
+                // console.log(json);
+                const followers = document.getElementById('followers');
+                json.followers.forEach(ele => {
+                    // console.log(ele.r_no);
+                    const tr = `<div class='td'><p>${ele.username}<p><button id='${ele.r_no}'>Unfollow</button></div>`; 
+                    if(ctn%2 !== 0) followers.innerHTML += tr;
+                    else followers.innerHTML = '';
+                });
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        
+        async function follow(id){
+            try {
+                const response = await fetch(`/follow/${id}`, {
+                    headers: {
+                        auth: token
+                    }
+                });
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                const json = response.json();
+                window.location.href = '/feed';
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        async function unfollow(id){
+            try {
+                const response = await fetch(`/unfollow/${id}`);
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                const json = response.json();
+                window.location.href = '/feed';
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        //Page load
+        async function page() {
+            // Create a simple profile section
+            try {
+            const response = await fetch('/profile_detail', {
+                headers: {
+                    auth: token
+                }
+            });
+            if(!response.ok){
+                throw new Error(`Response Status: ${response.status}`)
+            }
+            const data = await response.json();
+            // console.log('profile',data);
+            const follower = document.getElementById('follower');
+            console.log(data.followers[0]);
+            const tr = `<tr>
+                            <td>Username</td>
+                            <td>${data.profile[0].username}</td>
+                        </tr>
+                        <tr>
+                            <td>email</td>
+                            <td>${data.profile[0].email}</td>
+                        </tr>
+                        <tr>
+                            <td>Bio</td>
+                            <td>${data.profile[0].bio}</td>
+                        </tr>
+                        <tr>
+                            <td onclick='follwing_list()'>Following</td>
+                            <td>${data.following[0].following}</td>
+                             <td onclick='followers_list()'>Followers</td>
+                            <td>${data.followers[0].followers}</td>
+                        </tr>
+                        <tr>
+                            <td id='following'></td>
+                            <td></td>
+                            <td id='followers'></td>
+                            <td></td>
+                        </tr>`;
+                        
+            const homeLink = document.getElementById("homelink");
+            const profileLink = document.getElementById("profilelink");
+            const user_data = document.getElementById("user-data");
+            const feed = document.querySelector(".feed");
+            const profile = document.querySelector(".profile");
+            const detail = document.getElementById('detail');
+            const navigation = document.getElementById('navigation');
+            
+            detail.innerHTML = tr;   
+            // console.log(detail);
+
+            profile.style.display = "none"; // Hide profile section initially
+
+            homeLink.addEventListener("click", function (e) {
+                e.preventDefault();
+                navigation.innerText = 'Home';
+                feed.style.display = "block";
+                profile.style.display = "none";
+            });
+
+            user_data.addEventListener("click", function (e) {
+                e.preventDefault();
+                navigation.innerText = 'Home';
+                feed.style.display = "none";
+                profile.style.display = "block";
+            });
+
+            profileLink.addEventListener("click", function (e) {
+                e.preventDefault();
+                navigation.innerText = 'Profile';
+                feed.style.display = "none";
+                profile.style.display = "block";
+            });     
+        } catch (error) {
+            console.log(error);
+        }    
+        }
+        page();
+
+        
+    </script>
+</body>
+</html>
