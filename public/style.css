@@ -384,11 +384,12 @@ span{
     right: 0;
 }
 .main-wrappr .all-data .feed .twits .main-div{
-    background-color: rgb(61, 60, 60);
-    margin: 2.5vh 25vh;
-    border: 0.5px solid black;
-    border-radius: 10px;
+    color: white;
+    margin: 2.5vh 20vh;
     width: 67vh;
+    border: 1px solid #6b6b6b83;
+    background-color: rgb(77, 86, 105);
+    border-radius: 10px;
 }
 .main-wrappr .all-data .feed .twits .main-div .user{
     display: flex;
@@ -433,9 +434,22 @@ span{
 /* ----------------------------------------Profile------------------------------ */
 .main-wrappr .all-data .profile{
     color: white;
-    margin: 20vh 70vh;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin: 20vh 50vh;
 }
-.main-wrappr .all-data .profile #detail button{
+.main-wrappr .all-data .profile #detail{
+    display: flex;
+    gap: 10vh;
+}
+.main-wrappr .all-data .profile #detail #data1 img{
+    border-radius: 50%;
+}
+.main-wrappr .all-data .profile #detail #data2 div{
+    display: flex;
+    gap: 10vh;
+}
+/* .main-wrappr .all-data .profile #detail button{
     background-color: rgb(15, 140, 241);
     border: none;
     color: white;
@@ -443,9 +457,9 @@ span{
     padding: 0.8vh;
     font-size: 15px;
     border-radius: 15px;
-    cursor: pointer;
-}
-.main-wrappr .all-data .profile #detail #following .td{
+    cursor: pointer; 
+} */
+/* .main-wrappr .all-data .profile #detail #following .td{
     display: flex;
     gap: 2vh;
     margin: 2vh 0;
@@ -454,13 +468,15 @@ span{
     display: flex;
     gap: 2vh;
     margin: 2vh 0;
-}
+} */
 
 /* ----------------------------------------Retwits------------------------------------------ */
 .main-wrappr .all-data .feed .twits .main-div .retwit{
-    background-color: rgb(61, 60, 60);
+    background-color: rgb(102, 112, 133);
     margin-left: 11vh;
-    border: 0.5px solid rgb(41, 41, 41);
+    border: #0000008a;
+    color: white;
+    border: 1px solid #77777783;
     border-radius: 10px;
     width: 45vh;
 }

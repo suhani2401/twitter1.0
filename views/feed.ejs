@@ -44,7 +44,7 @@
                 <div class="twits" id="twits"></div>
             </div>
             <div class="profile">
-                <table id="detail"></table>
+                <div id="detail"></div>
             </div>
         </div>
         <div class="right">
@@ -370,7 +370,7 @@
                     throw new Error (`Response Status: ${response.status}`);
                 }
                 const data = await response.json();
-                console.log(data);
+                // console.log(data);
 
                 const user_data = document.getElementById('user-data');
                 const img = data.user[0].profile.substring(data.user[0].profile.indexOf('/'));
@@ -503,33 +503,24 @@
                 throw new Error(`Response Status: ${response.status}`)
             }
             const data = await response.json();
-            // console.log('profile',data);
+            console.log('profile',data);
+
             const follower = document.getElementById('follower');
-            console.log(data.followers[0]);
-            const tr = `<tr>
-                            <td>Username</td>
-                            <td>${data.profile[0].username}</td>
-                        </tr>
-                        <tr>
-                            <td>email</td>
-                            <td>${data.profile[0].email}</td>
-                        </tr>
-                        <tr>
-                            <td>Bio</td>
-                            <td>${data.profile[0].bio}</td>
-                        </tr>
-                        <tr>
-                            <td onclick='follwing_list()'>Following</td>
-                            <td>${data.following[0].following}</td>
-                             <td onclick='followers_list()'>Followers</td>
-                            <td>${data.followers[0].followers}</td>
-                        </tr>
-                        <tr>
-                            <td id='following'></td>
-                            <td></td>
-                            <td id='followers'></td>
-                            <td></td>
-                        </tr>`;
+
+            const img = data.profile[0].profile.substring(data.profile[0].profile.indexOf('/'));
+
+            const tr = `<div id='data1'>
+                            <img src="${img}" alt="" width="150px" height="150px">
+                            <p>${data.profile[0].username}</p>
+                            <p>${data.profile[0].bio}</p>
+                        </div>
+                        <div id='data2'>
+                            <p>${data.profile[0].email}</p>
+                            <div>
+                                <p onclick='follwing_list()'>${data.following[0].following}  Following</p>
+                                <p onclick='followers_list()'>${data.followers[0].followers}  Followers</p>
+                            </div>
+                        </div>`;
                         
             const homeLink = document.getElementById("homelink");
             const profileLink = document.getElementById("profilelink");
