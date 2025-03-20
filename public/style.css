@@ -379,7 +379,7 @@ span {
 /* --------------------Twits--------------------- */
 .main-wrappr .all-data .feed .add-twit {
   width: 58%;
-  margin: 90px 0 0 290px;
+  margin: 12vh 0 0 38vh;
   position: fixed;
   border-bottom: 0.5px solid rgb(70, 70, 70);
 }
