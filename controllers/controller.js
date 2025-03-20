@@ -129,11 +129,14 @@ module.exports.feed_post = async(req, res) => {
                     console.log('Token is Invalid');
                 }else{
                     // console.log('Decoded Token: ',decoded);
-                    const sql = 'INSERT INTO twits (user_id, user_email, user_profile, content) VALUES (?,?,?,?)';
-                    const value = [decoded.r_no, decoded.email, decoded.profile, data.content];
-                    con.query(sql, value, (err) => {
+                    con.query(`SELECT * FROM register WHERE email = '${decoded.email}'`, (err, result) => {
                         if (err) reject(err);
-                        res.redirect('/feed');
+                        const sql = 'INSERT INTO twits (user_id, user_email, user_profile, content) VALUES (?,?,?,?)';
+                        const value = [result[0].r_no, result[0].email, result[0].profile, data.content];
+                        con.query(sql, value, (err) => {
+                            if (err) reject(err);
+                            res.redirect('/feed');
+                        });
                     });
                 }
             });
@@ -401,11 +404,14 @@ module.exports.retwit_get = async (req, res) => {
                     console.log('Token is Invalid');
                 }else{
                     // console.log('Decoded Token: ',decoded);
-                    const sql = `INSERT INTO twits (retwit_id, user_id, user_email, user_profile) VALUES (?,?,?,?)`;
-                    const value = [twit_id, decoded.r_no, decoded.email, decoded.profile]
-                    con.query(sql, value, (err) => { 
+                    con.query(`SELECT * FROM register WHERE email = '${decoded.email}'`, (err, result) => {
                         if (err) reject(err);
-                        res.redirect('/feed');
+                        const sql = `INSERT INTO twits (retwit_id, user_id, user_email, user_profile) VALUES (?,?,?,?)`;
+                        const value = [twit_id, result[0].r_no, result[0].email, result[0].profile];
+                        con.query(sql, value, (err) => {
+                            if (err) reject(err);
+                            res.redirect('/feed');
+                        });
                     });
                 }
             });
@@ -413,4 +419,36 @@ module.exports.retwit_get = async (req, res) => {
     } catch (error) {
         console.log(error);
     }
+}
+
+//update profile
+module.exports.updateprofile_post =async (req, res) => {
+    try {
+        const token = req.headers.auth;
+        await new Promise((resolve, reject) => {
+            jwt.verify(token, process.env.JWT_SECRET_KEY, (err, decoded) => {
+                if (err) {
+                    console.log('Token is Invalid');
+                } else {
+                    
+                    // console.log('Decoded Token: ',decoded);
+                    const username = req.body.username || decoded.username;
+                    const bio = req.body.bio || '';
+                    const profile = (req.file) ? req.file.path : decoded.profile;
+
+                    const sql = `UPDATE register SET username = '${username}', bio = '${bio}', profile = '${profile}' WHERE email = '${decoded.email}'`;
+                    con.query(sql, (err) => {
+                        if (err) reject(err);
+                        con.query(`UPDATE twits SET user_profile = '${profile}' WHERE user_email = '${decoded.email}'`, (err) => {
+                            if (err) reject(err);
+                            res.json({message: 'success'})
+                       })
+                    });
+                }
+            });
+        });
+    } catch (error) {
+        console.log(error);
+    }
+    
 }

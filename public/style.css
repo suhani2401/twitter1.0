@@ -4,6 +4,7 @@ body {
   margin: 0;
   padding: 0;
 }
+
 span {
   margin-bottom: 1vh;
   text-align: center;
@@ -21,73 +22,85 @@ span {
   height: auto;
   width: 100%;
 }
+
 #login_page form {
-    margin-top: 10vh;
-    width: 50vh;
-    height: 100%;
-    background: linear-gradient(#ffffff34, #ffffff27);
-    border: 1px solid #ffffff83;
-    border-radius: 10px;
-    box-shadow: 0 8px 32px #0000008a;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+  margin-top: 17vh;
+  width: 25vw;
+  height: 100%;
+  background: linear-gradient(#ffffff34, #ffffff27);
+  border: 1px solid #ffffff83;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px #0000008a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
+
 #login_page form h1 {
-    margin-bottom: 1vh;
+  margin-bottom: 1vh;
 }
-#login_page form #email, #password {
-    color: white;
-    width: 40vh;
-    height: 4vh;
-    outline: none;
-    background-color: transparent;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    border-bottom: 1px solid #8a8484ac;
-    margin-top: 1vh;
-    padding: 1.5vh;
+
+#login_page form #email,
+#password {
+  color: white;
+  width: 20vw;
+  height: 4vh;
+  outline: none;
+  background-color: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px solid #8a8484ac;
+  margin-top: 1vh;
+  padding: 15px;
 }
+
 #login_page form input::placeholder {
   color: #c7c7c7b9;
   font-size: 13px;
   letter-spacing: 1px;
 }
+
 #login_page form a {
   text-decoration: none;
   color: white;
   font-weight: bold;
 }
+
 #login_page form #submit {
   color: white;
   background-color: rgb(15, 140, 241);
   outline: none;
   border: none;
   font-size: 16px;
-  padding: 1.5vh 18vh;
+  padding: 10px 135px;
   border-radius: 30px;
   margin: 2vh 0;
   cursor: pointer;
 }
+
 #login_page form .forgot {
   font-weight: 500;
   margin: 1vh 0 1vh 25vh;
 }
+
 #login_page .fa-solid {
   color: #c7c7c7b9;
 }
+
 #login_page .fa-user {
   position: relative;
   top: -4vh;
   left: 18.5vh;
 }
+
 #login_page .fa-lock {
   position: relative;
   top: -4vh;
   left: 18.5vh;
 }
+
 /* ---------------------------Signup--------------------------- */
 #signup_page {
   color: white;
@@ -97,9 +110,10 @@ span {
   justify-content: center;
   align-items: center;
 }
+
 #signup_page form {
-  margin-top: 10vh;
-  width: 50vh;
+  margin-top: 8vh;
+  width: 25vw;
   height: 100%;
   background: linear-gradient(#ffffff34, #ffffff27);
   border: 1px solid #ffffff83;
@@ -110,12 +124,17 @@ span {
   align-items: center;
   flex-direction: column;
 }
+
 #signup_page form h1 {
   margin-bottom: 1vh;
 }
-#signup_page form #email, #username, #mobile_no, #profile {
+
+#signup_page form #email,
+#username,
+#mobile_no,
+#profile {
   color: white;
-  width: 40vh;
+  width: 20vw;
   height: 4vh;
   outline: none;
   background-color: transparent;
@@ -124,47 +143,55 @@ span {
   border-right: none;
   border-bottom: 1px solid #8a8484ac;
   margin-top: 1vh;
-  padding: 1.5vh;
+  padding: 15px;
 }
+
 #signup_page form input::placeholder {
   color: #c7c7c7b9;
   font-size: 13px;
   letter-spacing: 1px;
 }
+
 #signup_page form a {
   text-decoration: none;
   color: white;
   font-weight: bold;
 }
+
 #signup_page form #submit {
   color: white;
   background-color: rgb(15, 140, 241);
   outline: none;
   border: none;
   font-size: 16px;
-  padding: 1.5vh 18vh;
+  padding: 10px 135px;
   border-radius: 30px;
   margin: 2vh 0;
   cursor: pointer;
 }
+
 #signup_page .fa-solid {
   color: #c7c7c7b9;
 }
+
 #signup_page #user1 {
   position: relative;
   top: -4vh;
   left: 18.5vh;
 }
+
 #signup_page .fa-user {
   position: relative;
   top: -4vh;
   left: 18.5vh;
 }
+
 #signup_page .fa-mobile-screen {
   position: relative;
   top: -4vh;
   left: 18.5vh;
 }
+
 /* -----------------------------Reset Password-------------------------- */
 #reset_page {
   color: white;
@@ -174,9 +201,10 @@ span {
   justify-content: center;
   align-items: center;
 }
+
 #reset_page form {
   margin-top: 28vh;
-  width: 50vh;
+  width: 25vw;
   height: 100%;
   background: linear-gradient(#ffffff34, #ffffff27);
   border: 1px solid #ffffff83;
@@ -187,12 +215,15 @@ span {
   align-items: center;
   flex-direction: column;
 }
+
 #reset_page form h1 {
   margin-bottom: 1vh;
 }
-#reset_page form #password, #c_password {
+
+#reset_page form #password,
+#c_password {
   color: white;
-  width: 40vh;
+  width: 20vw;
   height: 4vh;
   outline: none;
   background-color: transparent;
@@ -201,24 +232,27 @@ span {
   border-right: none;
   border-bottom: 1px solid #8a8484ac;
   margin-top: 1vh;
-  padding: 1.5vh;
+  padding: 15px;
 }
+
 #reset_page form input::placeholder {
   color: #c7c7c7b9;
   font-size: 13px;
   letter-spacing: 1px;
 }
+
 #reset_page form #submit {
   color: white;
   background-color: rgb(15, 140, 241);
   outline: none;
   border: none;
   font-size: 16px;
-  padding: 1.5vh 15vh;
+  padding: 10px 135px;
   border-radius: 30px;
   margin: 2vh 0;
   cursor: pointer;
 }
+
 #reset_page .fa-lock {
   position: relative;
   top: -4vh;
@@ -232,6 +266,7 @@ span {
   margin: 35vh auto;
   text-align: center;
 }
+
 #email_page a {
   color: white;
   text-decoration: none;
@@ -243,6 +278,7 @@ span {
   margin: 0;
   background-color: rgb(17 24 39);
 }
+
 /* ---------------------------Left Nav---------------------- */
 .main-wrappr .left {
   height: 100%;
@@ -257,16 +293,18 @@ span {
   overflow-y: hidden;
   transition: 0.5s;
 }
+
 .main-wrappr .left .logo {
-  margin-left: 2.5vh;
-  padding: 2vh;
+  margin-left: 20px;
+  padding: 18px;
 }
+
 .main-wrappr .left ul {
-  padding-top: 6vh;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .main-wrappr .left ul li {
   color: white;
   text-decoration: none;
@@ -275,103 +313,120 @@ span {
   margin: 0 5vh;
   display: flex;
   gap: 2vh;
-  padding: 2.7vh 1.5vh;
+  padding: 22px 15px;
   cursor: pointer;
 }
+
 .main-wrappr .left #logout {
   background-color: rgb(15, 140, 241);
   border: none;
   color: white;
-  width: 30vh;
-  padding: 1.5vh;
+  width: 16vw;
+  padding: 10px;
   margin: 3vh 5.1vh;
   font-size: 15px;
   border-radius: 20px;
   cursor: pointer;
 }
+
 .main-wrappr .left #user-data {
   display: flex;
   cursor: pointer;
 }
+
 .main-wrappr .left #user-data .div {
   display: flex;
   flex-direction: column;
 }
+
 .main-wrappr .left #user-data .username {
   font-size: 20px;
   margin: 5.5vh 0 0 2vh;
 }
+
 .main-wrappr .left #user-data .email {
   color: #d3d1d1b2;
   font-size: 15px;
   margin: 1vh 0 0 2vh;
 }
+
 .main-wrappr .left #user-data img {
   border-radius: 50%;
   margin: 6vh 0 0 6vh;
 }
+
 /* ---------------------------Header----------------------- */
 .main-wrappr .all-data header {
   justify-content: center;
   display: flex;
 }
+
 .main-wrappr .all-data header .navigation {
   margin-top: 0;
   width: 60%;
   position: fixed;
   box-shadow: 0 4px 15px 0 rgba(104, 104, 104, 0.2);
-  padding: 2vh;
+  padding: 17px;
   background-color: rgb(17 24 39);
 }
+
 .main-wrappr .all-data header .navigation h2 {
   margin-top: 1.2vh;
   font-weight: 530;
-  padding-left: 4.5vh;
+  padding-left: 38px;
 }
 
 /* --------------------Twits--------------------- */
 .main-wrappr .all-data .feed .add-twit {
-  width: 57%;
-  margin: 12vh 0 0 40vh;
+  width: 58%;
+  margin: 90px 0 0 290px;
   position: fixed;
   border-bottom: 0.5px solid rgb(70, 70, 70);
 }
+
 .main-wrappr .all-data .feed .add-twit form {
   margin: 2vh;
 }
+
 .main-wrappr .all-data .feed .add-twit form .user-img {
   display: flex;
   gap: 4vh;
 }
+
 .main-wrappr .all-data .feed .add-twit form .user-img img {
   margin-left: 2.5vh;
   border-radius: 50%;
 }
+
 .main-wrappr .all-data .feed .add-twit form .user-img textarea {
   background-color: transparent;
   margin-top: 1vh;
-  width: 100vh;
+  width: 60vw;
   font-size: 15px;
   color: white;
   border: none;
 }
+
 .main-wrappr .all-data .feed .add-twit form textarea:focus {
   outline: none;
 }
+
 .main-wrappr .all-data .feed .add-twit form .btn {
   display: flex;
   justify-content: flex-end;
 }
+
 .main-wrappr .all-data .feed .add-twit form #submit {
   background-color: rgb(15, 140, 241);
   border: none;
   color: white;
-  width: 12vh;
-  padding: 1vh;
+  width: 6vw;
+  padding: 7px;
   font-size: 15px;
   border-radius: 15px;
   cursor: pointer;
 }
+
 .main-wrappr .all-data .feed .twits {
   width: 57%;
   margin: 30vh 0 0 43vh;
@@ -385,38 +440,45 @@ span {
   left: 1vh;
   right: 0;
 }
+
 .main-wrappr .all-data .feed .twits .main-div {
   color: white;
   margin: 2.5vh 20vh;
-  width: 67vh;
+  width: 34vw;
   border: 1px solid #6b6b6b83;
   background-color: rgb(77, 86, 105);
   border-radius: 10px;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .user {
   display: flex;
   justify-content: space-between;
   margin: 1vh;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .user img {
   margin: 1vh;
   border-radius: 50%;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .bottom {
   display: flex;
   justify-content: space-between;
   margin: 0 1.5vh;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .bottom .bottom-left {
   display: flex;
   gap: 2vh;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .bottom .like {
   display: flex;
   gap: 0.5vh;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .bottom button {
-  padding: 0.8vh;
+  padding: 6px;
   font-size: 14px;
   color: white;
   margin-top: 1.2vh;
@@ -425,52 +487,15 @@ span {
   height: max-content;
   cursor: pointer;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .text {
-  width: 60vh;
   margin: 2vh;
 }
-.main-wrappr .all-data .feed .twits .main-div .fa-repeat, .fa-heart {
+
+.main-wrappr .all-data .feed .twits .main-div .fa-repeat,
+.fa-heart {
   font-size: 16px;
 }
-
-/* ----------------------------------------Profile------------------------------ */
-.main-wrappr .all-data .profile {
-  color: white;
-  font-size: 20px;
-  letter-spacing: 2px;
-  margin: 20vh 50vh;
-}
-.main-wrappr .all-data .profile #detail {
-  display: flex;
-  gap: 10vh;
-}
-.main-wrappr .all-data .profile #detail #data1 img {
-  border-radius: 50%;
-}
-.main-wrappr .all-data .profile #detail #data2 div {
-  display: flex;
-  gap: 10vh;
-}
-/* .main-wrappr .all-data .profile #detail button{
-    background-color: rgb(15, 140, 241);
-    border: none;
-    color: white;
-    width: 12vh;
-    padding: 0.8vh;
-    font-size: 15px;
-    border-radius: 15px;
-    cursor: pointer; 
-} */
-/* .main-wrappr .all-data .profile #detail #following .td{
-    display: flex;
-    gap: 2vh;
-    margin: 2vh 0;
-}
-.main-wrappr .all-data .profile #detail #followers .td{
-    display: flex;
-    gap: 2vh;
-    margin: 2vh 0;
-} */
 
 /* ----------------------------------------Retwits------------------------------------------ */
 .main-wrappr .all-data .feed .twits .main-div .retwit {
@@ -480,17 +505,135 @@ span {
   color: white;
   border: 1px solid #77777783;
   border-radius: 10px;
-  width: 45vh;
+  width: 23vw;
 }
+
 .main-wrappr .all-data .feed .twits .main-div .retwit .bottom {
   height: 5vh;
   display: flex;
   justify-content: flex-end;
 }
+
+.main-wrappr .all-data .feed .twits .main-div .retwit .text1 p {
+  margin: 2vh;
+}
+
 .main-wrappr .all-data .feed .twits .main-div .retwit .bottom p {
   margin-top: 0.5vh;
 }
 
+/* ----------------------------------------Profile------------------------------ */
+.main-wrappr .all-data .profile {
+  color: white;
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin: 20vh 50vh;
+}
+
+.main-wrappr .all-data .profile #detail {
+  display: flex;
+  gap: 10vh;
+  margin-top: 20vh;
+}
+
+.main-wrappr .all-data .profile #detail #data1 img {
+  border-radius: 50%;
+}
+
+.main-wrappr .all-data .profile #detail #data2 div {
+  display: flex;
+  gap: 10vh;
+  padding: 0 20px;
+  justify-content: center;
+}
+
+.main-wrappr .all-data .profile #detail #data2 div i {
+  margin-top: 3vh;
+  font-size: 16px;
+}
+
+/* ----------------------------------Follwers and Following list----------------------------- */
+.main-wrappr .all-data .profile button {
+  background-color: rgb(15, 140, 241);
+  border: none;
+  color: white;
+  width: 12vh;
+  padding: 6px;
+  font-size: 15px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.main-wrappr .all-data .profile #following, #followers {
+  color: white;
+  margin: -30vh 32vh;
+  width: max-content;
+  z-index: 100 !important;
+  padding: 7px;
+  position: relative;
+  background-color: rgb(77, 86, 105);
+  border-radius: 10px;
+}
+
+.main-wrappr .all-data .profile .ff {
+  display: flex;
+  justify-content: space-between;
+  gap: 2vh;
+  margin: 2vh;
+}
+
+.main-wrappr .all-data .profile #close, #rmv, #remove {
+  cursor: pointer;
+}
+/* ----------------------------------------Update Profile------------------------------ */
+.main-wrappr .all-data .profile #update-profile {
+  color: white;
+  margin: -30vh 20vh;
+  width: 25vw;
+  z-index: 100 !important;
+  padding: 7px;
+  position: relative;
+  background-color: rgb(77, 86, 105);
+  border-radius: 10px;
+}
+.main-wrappr .all-data .profile #update-profile form {  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.main-wrappr .all-data .profile #update-profile form #username, #bio, #profile {
+  color: white;
+  width: 20vw;
+  height: 4vh;
+  outline: none;
+  background-color: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 1px solid #8a8484ac;
+  margin-top: 1vh;
+  padding: 15px;
+}
+
+.main-wrappr .all-data .profile #update-profile form input::placeholder {
+  color: #c7c7c7b9;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.main-wrappr .all-data .profile #update-profile form #submit {
+  color: white;
+  background-color: rgb(15, 140, 241);
+  outline: none;
+  border: none;
+  font-size: 16px;
+  padding: 10px 120px;
+  border-radius: 30px;
+  margin: 2vh 0;
+  cursor: pointer;
+}
 /* ---------------------------------Right Nav---------------------------- */
 .main-wrappr .right {
   height: 100%;
@@ -506,6 +649,7 @@ span {
   transition: 0.5s;
   text-align: center;
 }
+
 .main-wrappr .right #list .suggestion {
   color: white;
   margin: 5vh auto;
@@ -513,24 +657,30 @@ span {
   background-color: rgb(77, 86, 105);
   border-radius: 10px;
 }
+
 .main-wrappr .right #list button {
   background-color: rgb(15, 140, 241);
   border: none;
   color: white;
-  width: 10vh;
-  padding: 1vh;
+  width: 5vw;
+  padding: 7px;
   font-size: 15px;
   border-radius: 15px;
   cursor: pointer;
 }
+
 .main-wrappr .right #list #suggestion td img {
   margin-top: 1vh;
   border-radius: 50%;
 }
-.main-wrappr .right #list #suggestion tr, td {
+
+.main-wrappr .right #list #suggestion tr,
+td {
   font-size: 18px;
-  padding: 1.2vh;
+  padding: 10px;
 }
-.main-wrappr .right #list #suggestion tr .name, .main-wrappr .right #list #follower tr .name {
+
+.main-wrappr .right #list #suggestion tr .name,
+.main-wrappr .right #list #follower tr .name {
   text-align: left;
 }

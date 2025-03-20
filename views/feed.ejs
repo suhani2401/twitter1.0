@@ -43,8 +43,11 @@
                 </div>
                 <div class="twits" id="twits"></div>
             </div>
-            <div class="profile">
+            <div class="profile" id="profile">
                 <div id="detail"></div>
+                <div id="following" style="display: none;"></div>
+                <div id="followers" style="display: none;"></div>
+                <div id="update-profile" style="display: none;"></div>
             </div>
         </div>
         <div class="right">
@@ -118,7 +121,7 @@
                 }
                 else{
                     const data = await response.json();
-                    console.log(data);  
+                    // console.log(data);  
 
                     if(data.expire){
                         localStorage.removeItem('login-token');
@@ -177,8 +180,8 @@
                             likedTwits.forEach(item => {
                                 if(item.twit_id == ele.twit_id) flag = 1;
                             });
-    
-                            const twit_time = twitTime(ele.created_at);
+                            
+                            const twit_time = await twitTime(ele.created_at);   
     
                             const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
     
@@ -189,7 +192,7 @@
                                                 <p>${ele.user_email}</p>
                                             </div>
                                             <hr>
-                                            <div class="text">${ele.content}</div>
+                                            <div class="text"><p>${ele.content}</p></div>
                                             <div class='bottom'>
                                                 <div class='bottom-left'>
                                                     <div class="like">    
@@ -210,13 +213,13 @@
                                     document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-solid fa-heart" style="color: #ff0000;"></i>';
                                 }
                             }else{
-                                const retwit = data.twits.filter((twit)=> {
+                                const retwit = await data.twits.filter((twit)=> {
                                     return twit.twit_id == ele.retwit_id;
                                 });
                                 const twiter = retwit[0];
-                                console.log('twits',twiter);
-    
-                                const retwit_time = twitTime(twiter.created_at);
+                                // console.log('twits',twiter);
+                    
+                                const retwit_time = await twitTime(twiter.created_at);
     
                                 const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
                                 const retwit_user = twiter.user_profile.substring(twiter.user_profile.indexOf('/'));
@@ -230,10 +233,10 @@
                                             <div class="retwit">
                                                     <div class='user'>
                                                         <img src="${retwit_user}" width="35px" height="35px">
-                                                        ${twiter.user_email}
+                                                        <p>${twiter.user_email}</p>
                                                     </div>
                                                     <hr>
-                                                    <div class="text">${twiter.content}</div>
+                                                    <div class="text1"><p>${twiter.content}</p></div>
                                                     <div class='bottom'>
                                                         <p>${retwit_time} ago</p>
                                                     </div>
@@ -412,10 +415,9 @@
         suggestion_list();
 
         //fetch api for following list
-        let count = 0;
-        async function follwing_list() {
+        async function follwing_list(event) {
+            event.preventDefault();
             try {
-                count++;
                 const response = await fetch('/suggestion', {
                     headers: {
                         auth: token
@@ -425,14 +427,31 @@
                     throw new Error (`Response Status: ${response.status}`);
                 }
                 const json = await response.json();
-                // console.log(json);
-
+                
                 const following = document.getElementById('following');
+                const followers = document.getElementById('followers');
+                const detail = document.getElementById('detail');
+                const profile = document.getElementById('profile');
+
+                following.innerHTML = '';
+
+                const close = '<div style="display: flex; justify-content: flex-end;"><i id="close" class="fa-solid fa-xmark" style="color: #ffffff;"></i></div>';
+                following.innerHTML += close;
+
                 json.following.forEach(ele => {
                     // console.log(ele.r_no);
-                    const tr = `<div class='td'><p>${ele.username}<p><button id='${ele.r_no}' onclick="unfollow(this.id)">Unfollow</button></div>`; 
-                    if(count%2 !== 0) following.innerHTML += tr;
-                    else following.innerHTML = '';
+                    const tr = `<div class='ff'><p>${ele.username}<p><button id='${ele.r_no}' onclick="unfollow(this.id)">Unfollow</button></div>`;
+                    following.innerHTML += tr;
+                });
+
+                followers.style.display = "none";
+                following.style.display = "block";  
+                detail.style.filter = "blur(5px)";
+                
+                document.getElementById('close').addEventListener("click", () => {
+                    following.style.display = "none";
+                    detail.style.display = "flex";
+                    detail.style.filter = '';
                 });
             } catch (error) {
                 console.log(error);
@@ -440,11 +459,9 @@
         }
 
         //fetch api for followers list  
-        let ctn = 0;
-        async function followers_list() {
-            ctn++;
+        async function followers_list(event) {
+            event.preventDefault();
             try {
-                count++;
                 const response = await fetch('/suggestion', {
                     headers: {
                         auth: token
@@ -454,13 +471,30 @@
                     throw new Error (`Response Status: ${response.status}`);
                 }
                 const json = await response.json();
-                // console.log(json);
+                const following = document.getElementById('following');
                 const followers = document.getElementById('followers');
+                const detail = document.getElementById('detail');
+                const profile = document.getElementById('profile');
+
+                followers.innerHTML = '';
+
+                const rmv = '<div style="display: flex; justify-content: flex-end;"><i id="rmv" class="fa-solid fa-xmark" style="color: #ffffff;"></i></div>';
+                followers.innerHTML += rmv;
+
                 json.followers.forEach(ele => {
                     // console.log(ele.r_no);
-                    const tr = `<div class='td'><p>${ele.username}<p><button id='${ele.r_no}'>Unfollow</button></div>`; 
-                    if(ctn%2 !== 0) followers.innerHTML += tr;
-                    else followers.innerHTML = '';
+                    const tr = `<div class='ff'><p>${ele.username}<p><button id='${ele.r_no}'>Unfollow</button></div>`;
+                    followers.innerHTML += tr;
+                });
+
+                following.style.display = "none";
+                followers.style.display = "block";
+                detail.style.filter = "blur(5px)";
+
+                document.getElementById('rmv').addEventListener("click", () => {
+                    followers.style.display = "none";
+                    detail.style.display = "flex";
+                    detail.style.filter = '';
                 });
             } catch (error) {
                 console.log(error);
@@ -510,7 +544,7 @@
                 throw new Error(`Response Status: ${response.status}`)
             }
             const data = await response.json();
-            console.log('profile',data);
+            // console.log('profile',data);
 
             const follower = document.getElementById('follower');
 
@@ -522,10 +556,13 @@
                             <p>${data.profile[0].bio}</p>
                         </div>
                         <div id='data2'>
-                            <p>${data.profile[0].email}</p>
                             <div>
-                                <p onclick='follwing_list()'>${data.following[0].following}  Following</p>
-                                <p onclick='followers_list()'>${data.followers[0].followers}  Followers</p>
+                            <p>${data.profile[0].email}</p>
+                            <i id='${data.profile[0].username}' class="fa-solid fa-pen" style="color: #ffffff;" onclick='update(id)'></i>
+                            </div>
+                            <div>
+                                <p onclick='follwing_list(event)' id='following_data'>${data.following[0].following}  Following</p>
+                                <p onclick='followers_list(event)' id='followers_data'>${data.followers[0].followers}  Followers</p> 
                             </div>
                         </div>`;
                         
@@ -551,7 +588,7 @@
 
             user_data.addEventListener("click", function (e) {
                 e.preventDefault();
-                navigation.innerText = 'Home';
+                navigation.innerText = 'Profile';
                 feed.style.display = "none";
                 profile.style.display = "block";
             });
@@ -568,6 +605,69 @@
         }
         page();
 
+        //update profile
+        function update(id){
+            const detail = document.getElementById('detail');
+            const update_pr= document.getElementById('update-profile');
+            update_pr.innerHTML = '';
+
+            const remove = '<div style="display: flex; justify-content: flex-end;"><i id="remove" class="fa-solid fa-xmark" style="color: #ffffff;"></i></div>';
+            update_pr.innerHTML += remove;
+       
+            const updateProfile = `<form action="post" id="update" enctype="multipart/form-data">
+                                <input type='hidden' name='hide' value='${id}'>
+                                <input type="text" name="username" id="username" placeholder="Enter Username...">
+                                <input type="text" name="bio" id="bio" placeholder="Enter bio...">
+                                <input type="file" name="profile" id="profile">
+                                <input type="submit" name="submit" id="submit" value="Save Changes" onclick="update_profile(event)">
+                            </form>`;
+            update_pr.innerHTML += updateProfile;
+            
+            update_pr.style.display = "block";
+            detail.style.filter = "blur(5px)";
+
+            document.getElementById('remove').addEventListener("click", () => {
+                update_pr.style.display = "none";
+                detail.style.display = "flex";
+                detail.style.filter = '';
+            });
+        }
+
+        async function update_profile(event) {
+            event.preventDefault();
+            try {
+                const detail = document.getElementById('detail');
+                const update_pr = document.getElementById('update-profile');
+
+                update_pr.style.display = "none";
+                detail.style.display = "flex";
+                detail.style.filter = '';
+
+                const form = document.getElementById('update');
+                const formData = new FormData(form);
+
+                const response = await fetch('/update-profile', {
+                    method: 'POST',
+                    headers: {
+                        auth: token
+                    },
+                    body: formData
+                });
+                if(!response.ok){
+                    throw new Error(`Response Status: ${response.status}`);
+                }
+                else{
+                    const data = await response.json();
+
+                    if(data){
+                        alert('Profile Updated Sucessfully!');
+                        window.location.href = '/feed'
+                    }
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        }
         
     </script>
 </body>

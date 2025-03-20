@@ -6,7 +6,12 @@ const storage = multer.diskStorage({
       cb(null, './public/images/')
     },
     filename: function (req, file, cb) {
-      const filename = req.body.username + Date.now() + path.extname(file.originalname);
+      // const filename = req.body.username + Date.now() + path.extname(file.originalname);
+      const name = req.body.username + path.extname(file.originalname);
+      const name_ = req.body.hide + path.extname(file.originalname);
+
+      const filename = (req.body.username == '') ? name_ : name;
+
       cb(null, filename)
     }
   });

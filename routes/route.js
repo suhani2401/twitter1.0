@@ -55,5 +55,8 @@ router.get('/liked-twits', controller.likedtwits_get);
 
 //retwit
 router.get('/retwit/:id', controller.retwit_get);
+    
+//update profile
+router.post('/update-profile', upload.single('profile'), controller.updateprofile_post);
 
 module.exports = router;
