@@ -132,7 +132,8 @@
     
                         const likedTwits = await getlikedtwits();
                         if(data.twits.length == 0){
-                            const div = `<h3 style='color: #c7c7c7b9; letter-spacing: 2px; text-align:center;'>No Twits Yet</h3>`;
+                            const div = `<h3 style='color: #c7c7c7b9; letter-spacing: 2px; text-align:center;'>No Twits Yet</h3>
+                                            <p style='color: #c7c7c7b9; letter-spacing: 2px; text-align:center;'>To see Twits please follow your friends</p>`;
                             twit.innerHTML = div;
                         }
     
@@ -438,6 +439,10 @@
                 const close = '<div style="display: flex; justify-content: flex-end;"><i id="close" class="fa-solid fa-xmark" style="color: #ffffff;"></i></div>';
                 following.innerHTML += close;
 
+                if(json.following == ''){
+                    following.innerHTML += '<p>you are not following anyone</p>'
+                }
+
                 json.following.forEach(ele => {
                     // console.log(ele.r_no);
                     const tr = `<div class='ff'><p>${ele.username}<p><button id='${ele.r_no}' onclick="unfollow(this.id)">Unfollow</button></div>`;
@@ -480,6 +485,10 @@
 
                 const rmv = '<div style="display: flex; justify-content: flex-end;"><i id="rmv" class="fa-solid fa-xmark" style="color: #ffffff;"></i></div>';
                 followers.innerHTML += rmv;
+
+                if (json.followers == '') {
+                    followers.innerHTML += '<p>No one follow you</p>'
+                }
 
                 json.followers.forEach(ele => {
                     // console.log(ele.r_no);
@@ -550,21 +559,23 @@
 
             const img = data.profile[0].profile.substring(data.profile[0].profile.indexOf('/'));
 
-            const tr = `<div id='data1'>
-                            <img src="${img}" alt="" width="150px" height="150px">
-                            <p>${data.profile[0].username}</p>
-                            <p>${data.profile[0].bio}</p>
+            const tr = `<div class='prdetail'>
+                            <div id='data1'>
+                                <img src="${img}" alt="" width="150px" height="150px">
+                                <p>${data.profile[0].username}</p>
+                            </div>
+                            <div id='data2'>
+                                <div>
+                                    <p>${data.profile[0].email}</p>
+                                    <i id='${data.profile[0].username}' class="fa-solid fa-pen" style="color: #ffffff;" onclick='update(id)'></i>
+                                </div>
+                                <div>
+                                    <div onclick='follwing_list(event)' id='following_data'><p>${data.following[0].following}</p><p>Following</p></div>
+                                    <div onclick='followers_list(event)' id='followers_data'><p>${data.followers[0].followers}</p><p>Followers</p></div> 
+                                </div>
+                            </div>
                         </div>
-                        <div id='data2'>
-                            <div>
-                            <p>${data.profile[0].email}</p>
-                            <i id='${data.profile[0].username}' class="fa-solid fa-pen" style="color: #ffffff;" onclick='update(id)'></i>
-                            </div>
-                            <div>
-                                <p onclick='follwing_list(event)' id='following_data'>${data.following[0].following}  Following</p>
-                                <p onclick='followers_list(event)' id='followers_data'>${data.followers[0].followers}  Followers</p> 
-                            </div>
-                        </div>`;
+                        <div>${data.profile[0].bio}</div>`;
                         
             const homeLink = document.getElementById("homelink");
             const profileLink = document.getElementById("profilelink");
