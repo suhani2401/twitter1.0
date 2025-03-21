@@ -6,12 +6,13 @@ body {
 }
 
 span {
-  margin-bottom: 1vh;
+  margin: 0 2vh;
+  padding-bottom: 7px;
   text-align: center;
-  color: rgb(255, 69, 69);
+  color: rgb(255, 78, 78);
 }
 
-/* -------------------------Login_page------------------------ */
+/* -------------------------Login_page-•••----------------------- */
 #login_page {
   color: white;
   letter-spacing: 1.5px;

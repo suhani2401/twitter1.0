@@ -22,6 +22,7 @@
         <span id="usernameError"></span>
         <span id="emailError"></span>
         <span id="mobileError"></span>
+        <span id="fileError"></span>
 
     </form>
 
@@ -42,6 +43,8 @@
                     const usernameError = document.getElementById('usernameError');
                     const emailError = document.getElementById('emailError');
                     const mobileError = document.getElementById('mobileError');
+                    const fileError = document.getElementById('fileError');
+
                     if (response.status == 401) {
                             console.log(result.details);
                             if (result.details.includes('Username')) {
@@ -53,6 +56,11 @@
                                 usernameError.innerHTML = '';
                                 emailError.innerText = '';
                                 mobileError.innerText = result.details;
+                            }else if (result.details.includes('Profile')) {
+                                usernameError.innerHTML = '';
+                                emailError.innerText = '';
+                                mobileError.innerText = '';
+                                fileError.innerHTML = result.details;
                             }
                     }
                 }else{

@@ -85,10 +85,11 @@ module.exports.login_post = async (req, res) => {
             const sql = `SELECT * FROM register WHERE email = '${data.email}'`;
             con.query(sql, (err, result) => {
                 if(err) reject(err);
-                else{
-                    if(result.length == 0){
-                        console.log('Email Incorrect');
-                        res.render('login', { message: 'Email is Incorrect' });
+                else {
+                    if (result.length == 0) {
+                        const msg = 'Email is Incorrect'
+                        console.log(msg);
+                        res.json({ message: msg });
                     }else{ 
                         // console.log(result);
                         bcrypt.compare(data.password, result[0].password, function(err, result_) {
@@ -100,9 +101,10 @@ module.exports.login_post = async (req, res) => {
                                     console.log(token);
                           
                                     res.json({token});
-                                }else{
-                                    console.log('pasword is wrong'); 
-                                    res.render('login', {message: 'Password is Incorrect!'}) ;
+                                } else {
+                                    const msg = 'Password is Incorrect';
+                                    console.log(msg); 
+                                    res.json({ message: msg }) ;
                                 }
                             }
                         });

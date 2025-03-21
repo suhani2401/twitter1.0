@@ -20,7 +20,7 @@ router.post('/password', upload.none(), joiMiddleware.passwordSchema, controller
 
 //login
 router.get('/login', controller.login_get);
-router.post('/login', upload.none(), joiMiddleware.loginSchema, controller.login_post);
+router.post('/login', upload.none(), controller.login_post);
 
 //Dashboard or Home
 router.get('/feed', controller.feed_get);

@@ -2,14 +2,14 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
-  <link rel="website icon" type="jpg" href="/image/logo.jpg" />
+  <link rel="website icon" type="jpg" href="/image/logo.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="/style.css" />
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/style.css">
 </head>
 
 <body id="login_page">
@@ -23,11 +23,7 @@
       <input type="submit" value="Login" id="submit" onclick="login(event)">
       <p>Don't have an account? <a href="/">Signup</a></p>
 
-      <span>
-        <%= message %>
-      </span>
-      <span id="emailError"></span>
-      <span id="passwordError"></span>
+      <span id="ErrorMessage"></span>
     </form>
   </div>
 
@@ -43,29 +39,21 @@
           body: formdata,
         });
         if (!response.ok) {
-          const result = await response.json();
-
-          const emailError = document.getElementById("emailError");
-          const passwordError = document.getElementById("passwordError");
-          if (response.status == 401) {
-            result.details.forEach((err) => {
-              console.log(result.details);
-              if (err.includes("Email")) {
-                emailError.innerText = err;
-              } else if (err.includes("Password")) {
-                emailError.innerText = "";
-                passwordError.innerText = err;
-              }
-            });
-          }
+          throw new Error(`Response Status: ${response.status}`);        
         } else {
           const json = await response.json();
           console.log(json);
-
-          const token = json.token;
-          localStorage.setItem("login-token", token);
-
-          window.location.href = "/feed";
+          
+          if(json.message){
+            const ErrorMsg = document.getElementById("ErrorMessage");
+            ErrorMsg.innerHTML = json.message;
+          }
+          else{
+            const token = json.token;
+            localStorage.setItem("login-token", token);
+  
+            window.location.href = "/feed";
+          }
         }
       } catch (error) {
         console.log(error);
