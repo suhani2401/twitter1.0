@@ -65,36 +65,6 @@ const passwordSchema = async (req, res, next) => {
     }
 };
 
-
-//joischema for login
-// const loginSchema = async (req, res, next) => {
-//     const JoiSchema = Joi.object({
-//         email: Joi.string().required().trim().email({ minDomainSegments: 2, tlds: { allow: ['com', 'net'] } }).messages({
-//             'string.empty': 'Email is a required field.',
-//             'string.email': 'Please enter a valid Email address.',
-//             'string.emailDomain': 'Email domain must be either .com or .net'
-//         }),
-//         Password: Joi.string().required().trim().min(8).pattern(new RegExp('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})')).message({
-//             'string.empty': 'Password is a required field',
-//             'string.min': 'Password should have length of 8',
-//             'string.pattern.base': `Password must have 1 uppercase, 1 lowercase, 1 special character and 1 number for example: 'Abc@123'`
-//         })   
-//     });
-//     const data = {
-//         email: req.body.email,
-//         Password: req.body.password
-//     }
-//     const { error } = JoiSchema.validate(data, { abortEarly: false });
-//     console.log(error);
-
-//     if(!error){
-//         next();
-//     }
-//     else{
-//         res.status(401).json({ message: 'Enter Correct value to your fileds', details: error.details.map(err=> err.message) });
-//     }
-// };
-
 const twitSchema = async (req, res, next) => {
     const JoiSchema = Joi.object({
         content: Joi.string().required().trim().messages({
