@@ -530,7 +530,8 @@ label[for=profile] {
 }
 
 .main-wrappr .all-data .feed .twits .main-div .fa-repeat,
-.fa-heart{
+.fa-heart,
+.fa-comment{
   font-size: 16px;
 }
 
