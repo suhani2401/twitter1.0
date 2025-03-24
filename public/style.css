@@ -97,13 +97,8 @@ span {
   color: #c7c7c7b9;
 }
 
-#login_page .fa-user {
-  position: relative;
-  top: -4.5vh;
-  left: 18.5vh;
-}
-
-#login_page .fa-lock {
+#login_page .fa-user,
+.fa-lock {
   position: relative;
   top: -4.5vh;
   left: 18.5vh;
@@ -140,7 +135,7 @@ span {
 #signup_page form #email,
 #username,
 #mobile_no,
-#profile {
+label[for=profile] {
   color: white;
   width: 20vw;
   height: 3vh;
@@ -154,7 +149,7 @@ span {
   padding: 15px;
 }
 
-#signup_page form input::placeholder {
+#signup_page form input::placeholder, label[for=profile] {
   color: #c7c7c7b9;
   font-size: 13px;
   letter-spacing: 1px;
@@ -185,23 +180,8 @@ span {
   cursor: pointer;
 }
 
-#signup_page .fa-solid {
+#signup_page .fa-solid{
   color: #c7c7c7b9;
-}
-
-#signup_page #user1 {
-  position: relative;
-  top: -4.5vh;
-  left: 18.5vh;
-}
-
-#signup_page .fa-user {
-  position: relative;
-  top: -4.5vh;
-  left: 18.5vh;
-}
-
-#signup_page .fa-mobile-screen {
   position: relative;
   top: -4.5vh;
   left: 18.5vh;
@@ -439,7 +419,7 @@ span {
 .main-wrappr .all-data .feed .add-twit form .user-img textarea {
   background-color: transparent;
   margin-top: 1vh;
-  width: 60vw;
+  width: 46vw;
   font-size: 15px;
   color: white;
   border: none;
@@ -447,6 +427,13 @@ span {
 
 .main-wrappr .all-data .feed .add-twit form textarea:focus {
   outline: none;
+}
+
+.main-wrappr .all-data .feed .add-twit form .user-img #twit-img{
+  position: relative;
+  top: 1vh;
+  right: 3vh;
+  color: #c7c7c7b9;
 }
 
 .main-wrappr .all-data .feed .add-twit form .btn {
@@ -526,12 +513,24 @@ span {
   cursor: pointer;
 }
 
-.main-wrappr .all-data .feed .twits .main-div .text {
-  margin: 2vh;
+.main-wrappr .all-data .feed .twits .main-div .content .text {
+  margin: 0 2vh;
+}
+
+.main-wrappr .all-data .feed .twits .main-div .content img{
+  margin-bottom: 1vh;
+  object-fit: none;
+}
+
+.main-wrappr .all-data .feed .twits .main-div .content{
+  display: flex;  
+  flex-direction: column;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .main-wrappr .all-data .feed .twits .main-div .fa-repeat,
-.fa-heart {
+.fa-heart{
   font-size: 16px;
 }
 

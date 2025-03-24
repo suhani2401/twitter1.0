@@ -1,7 +1,7 @@
 const express = require('express');
 const { Router } = require('express');
 const controller = require('../controllers/controller.js');
-const upload = require('../models/multer.js');
+const {upload, upload1} = require('../models/multer.js');
 // const authMiddleware = require('../middleware/authmiddleware.js');
 const joiMiddleware = require('../middleware/joivalidation.js');
 
@@ -24,7 +24,7 @@ router.post('/login', upload.none(), controller.login_post);
 
 //Dashboard or Home
 router.get('/feed', controller.feed_get);
-router.post('/feed', upload.none(), joiMiddleware.twitSchema, controller.feed_post);
+router.post('/feed', upload1.single('twit-img'), joiMiddleware.twitSchema, controller.feed_post);
 router.get('/feed-display', controller.display_get);
 
 //suggestion list

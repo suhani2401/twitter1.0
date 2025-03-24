@@ -125,6 +125,8 @@ module.exports.feed_post = async(req, res) => {
     try {
         const data = req.body;
         const token = req.headers.auth;
+        const twit_img = (req.file) ? req.file.path : null;
+        
         await new Promise((resolve, reject) => {
             jwt.verify(token, process.env.JWT_SECRET_KEY, async (err, decoded) => {
                 if(err){
@@ -133,8 +135,8 @@ module.exports.feed_post = async(req, res) => {
                     // console.log('Decoded Token: ',decoded);
                     con.query(`SELECT * FROM register WHERE email = '${decoded.email}'`, (err, result) => {
                         if (err) reject(err);
-                        const sql = 'INSERT INTO twits (user_id, user_email, user_profile, content) VALUES (?,?,?,?)';
-                        const value = [result[0].r_no, result[0].email, result[0].profile, data.content];
+                        const sql = 'INSERT INTO twits (user_id, user_email, user_profile, content, twit_img) VALUES (?,?,?,?,?)';
+                        const value = [result[0].r_no, result[0].email, result[0].profile, data.content, twit_img];
                         con.query(sql, value, (err) => {
                             if (err) reject(err);
                             res.redirect('/feed');

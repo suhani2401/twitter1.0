@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feed</title>
     <link rel="website icon" type="jpg" href="/image/logo.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/style.css">   
 </head> 
 <body class="twitter">
@@ -34,10 +36,8 @@
             </header>
             <div class="feed">
                 <div class="add-twit">
-                    <form method="post" id="twit">
-                        <div class="user-img" id="user-feed">   
-                            <!-- <input type="file" name="twit-img" id="twit-img"><br><br> -->
-                        </div>
+                    <form method="post" id="twit" enctype="multipart/form-data">
+                        <div class="user-img" id="user-feed"></div>
                         <div class="btn"><input type="submit" name="submit" id="submit" value="Twit"></div>
                     </form>
                 </div>
@@ -139,7 +139,7 @@
     
                         data.twits.forEach(async (ele) => {   
                             const likecount = await like_count(ele.twit_id);
-                            // console.log('count', likecount);
+                            console.log('ele', ele);
     
                             function twitTime(time) {
                                 const current_time = new Date();
@@ -185,6 +185,8 @@
                             const twit_time = await twitTime(ele.created_at);   
     
                             const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
+
+                            const twit_img = (ele.twit_img) ? ele.twit_img.substring(ele.twit_img.indexOf('/')) : ''; 
     
                             if(ele.retwit_id == 0){
                                 const div = `<div class='main-div'>
@@ -193,7 +195,10 @@
                                                 <p>${ele.user_email}</p>
                                             </div>
                                             <hr>
-                                            <div class="text"><p>${ele.content}</p></div>
+                                            <div class='content'>
+                                                <div class="text"><p>${ele.content}</p></div>
+                                                <img src="${twit_img}">
+                                            </div>
                                             <div class='bottom'>
                                                 <div class='bottom-left'>
                                                     <div class="like">    
@@ -214,44 +219,53 @@
                                     document.getElementById(`like${ele.twit_id}`).innerHTML = '<i class="fa-solid fa-heart" style="color: #ff0000;"></i>';
                                 }
                             }else{
-                                const retwit = await data.twits.filter((twit)=> {
+                                console.log(data.twits);
+                                console.log('ele',ele)
+                                const retwit = await data.twits.filter((twit)=> { 
                                     return twit.twit_id == ele.retwit_id;
                                 });
                                 const twiter = retwit[0];
-                                // console.log('twits',twiter);
-                    
-                                const retwit_time = await twitTime(twiter.created_at);
-    
-                                const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/'));
-                                const retwit_user = twiter.user_profile.substring(twiter.user_profile.indexOf('/'));
-    
+                                console.log('twits',twiter);
+                                
+                                const retwit_time = (twiter) ? await twitTime(twiter.created_at) :''; 
+                                const twit_user = ele.user_profile.substring(ele.user_profile.indexOf('/')); 
+                                const retwit_user = (twiter) ? twiter.user_profile.substring(twiter.user_profile.indexOf('/')) :'';
+                                const twit_img = (twiter.twit_img) ? twiter.twit_img.substring(twiter.twit_img.indexOf('/')) :''; 
+                                const user_email = twiter.user_email; 
+                                const content = twiter.content;
+
                                 const div = `<div class='main-div'>
-                                            <div class='user'>
-                                                <img src="${twit_user}" width="35px" height="35px">
-                                                <p>${ele.user_email}</p>
-                                            </div>
-                                            <hr>
-                                            <div class="retwit">
-                                                    <div class='user'>
-                                                        <img src="${retwit_user}" width="35px" height="35px">
-                                                        <p>${twiter.user_email}</p>
-                                                    </div>
-                                                    <hr>
-                                                    <div class="text1"><p>${twiter.content}</p></div>
-                                                    <div class='bottom'>
-                                                        <p>${retwit_time} ago</p>
-                                                    </div>
-                                            </div>
-                                            <div class='bottom'>
-                                                <div class='bottom-left'>
-                                                    <div class="like">    
-                                                        <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
-                                                        <p id="like-count${ele.twit_id}">${likecount}</p>
-                                                    </div>
+                                                <div class='user'>
+                                                    <img src="${twit_user}" width="35px" height="35px">
+                                                    <p>${ele.user_email}</p>
                                                 </div>
-                                                <p>${twit_time} ago</p>
-                                            </div>
-                                        </div>`;
+                                                <hr>
+                                                <div class="retwit">
+                                                        <div class='user'>
+                                                            <img src="${retwit_user}" width="35px" height="35px">
+                                                            <p>${user_email}</p>
+                                                        </div>
+                                                        <hr>
+                                                        <div>
+                                                            <div class='content'>
+                                                                <div class="text"><p>${content}</p></div>
+                                                                <img src="${twit_img}">
+                                                            </div>
+                                                        </div>
+                                                        <div class='bottom'>
+                                                            <p>${retwit_time} ago</p>
+                                                        </div>
+                                                </div>
+                                                <div class='bottom'>
+                                                    <div class='bottom-left'>
+                                                        <div class="like">    
+                                                            <button id="like${ele.twit_id}" onclick="like(${ele.twit_id}, ${likecount})"><i class="fa-regular fa-heart" style="color: #ffffff;"></i></button>
+                                                            <p id="like-count${ele.twit_id}">${likecount}</p>
+                                                        </div>
+                                                    </div>
+                                                    <p>${twit_time} ago</p>
+                                                </div>
+                                            </div>`;
                                 twit.innerHTML += div;
                                 if(flag == 0){
                                     document.getElementById(`like${ele.twit_id}`).setAttribute('onclick', `like(${ele.twit_id}, ${likecount})`);
@@ -394,7 +408,9 @@
 
                 const user_feed = document.getElementById('user-feed');
                 const feed_user = `<img src="${img}" alt="user" width="50px" height="50px">
-                                    <textarea name="content" id="content" name="content" placeholder="What's Happenning?" cols="100"></textarea><br><br>`;
+                                    <textarea name="content" id="content" name="content" placeholder="What's Happenning?" cols="100"></textarea>
+                                    <label for="twits-img"><i class="fa-solid fa-image" id='twit-img'></i></label>
+                                    <input type="file" name="twit-img" id="twits-img" hidden>`;
                 user_feed.innerHTML += feed_user; 
 
                 const suggestion = document.getElementById('suggestion');
