@@ -18,7 +18,7 @@ const registerSchema = async (req, res, next) => {
             'string.pattern.base': 'Mobile Number is not valid',
             'string.length': 'Mobile Number should have a length of 10.'
         }),
-        profile: Joi.string().required().trim().messages({
+        profile: Joi.required().messages({
             'any.required': 'You need to upload your Profile Picture'
         })
     });
