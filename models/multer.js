@@ -1,5 +1,3 @@
-const { time } = require('console');
-const { date } = require('joi');
 const multer = require('multer');
 const path = require('path');
 
@@ -7,7 +5,8 @@ const storage = multer.diskStorage({
     destination: function (req, file, cb) {
       cb(null, './public/images/')
     },
-    filename: function (req, file, cb) {
+  filename: function (req, file, cb) {
+    console.log(req);
       // const filename = req.body.username + Date.now() + path.extname(file.originalname);
       const name = req.body.username + path.extname(file.originalname);
       const name_ = req.body.hide + path.extname(file.originalname);
